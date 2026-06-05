@@ -1,0 +1,158 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Prestine Detail</title>
+<style>
+body{margin:0;font-family:Arial,sans-serif;background:#0f172a;color:white}
+header{background:linear-gradient(135deg,#111827,#1d4ed8);padding:80px 20px;text-align:center}
+nav{background:#111;padding:15px;text-align:center;position:sticky;top:0}
+nav a{color:white;text-decoration:none;margin:0 15px}
+section{max-width:1300px;margin:auto;padding:50px 20px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:20px}
+.card{background:#1e293b;padding:20px;border-radius:15px}
+h2{text-align:center}
+.price{font-size:1.8rem;font-weight:bold}
+.calendar{background:white;color:black;padding:20px;border-radius:15px}
+#calendar{display:grid;grid-template-columns:repeat(7,1fr);gap:5px}
+.day{border:1px solid #ccc;padding:10px;text-align:center;cursor:pointer}
+.day:hover{background:#dbeafe}
+form{display:grid;gap:12px}
+input,textarea,select{padding:12px;border-radius:8px;border:none}
+.checklist{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:8px}
+button{padding:14px;background:#2563eb;color:white;border:none;border-radius:10px}
+footer{text-align:center;padding:25px;background:#111}
+</style>
+</head>
+<body>
+
+<header>
+<h1>Prestine Detail</h1>
+<p>Mobile Car Detailing & Exterior Washing</p>
+<h3>We Come To You</h3>
+</header>
+
+<nav>
+<a href="#services">Services</a>
+<a href="#custom">Build Your Own Detail</a>
+<a href="#schedule">Schedule</a>
+<a href="#contact">Contact</a>
+</nav>
+
+<section id="services">
+<h2>Exterior Services</h2>
+<div class="grid">
+<div class="card"><h3>Basic Exterior Wash</h3><div class="price">$25-$40</div><ul><li>Hand Wash</li><li>Wheel Cleaning</li><li>Tire Shine</li><li>Window Cleaning</li></ul></div>
+<div class="card"><h3>Premium Exterior Wash</h3><div class="price">$50-$75</div><ul><li>Everything Above</li><li>Spray Wax</li><li>Bug Removal</li><li>Trim Cleaning</li></ul></div>
+<div class="card"><h3>Ultimate Exterior Detail</h3><div class="price">$100-$150+</div><ul><li>Clay Bar</li><li>Paint Decontamination</li><li>Wax Protection</li></ul></div>
+</div>
+
+<h2>Interior Services</h2>
+<div class="grid">
+<div class="card"><h3>Interior Refresh</h3><div class="price">$50-$75</div></div>
+<div class="card"><h3>Deep Interior Detail</h3><div class="price">$100-$150</div></div>
+<div class="card"><h3>Showroom Interior</h3><div class="price">$150-$250+</div></div>
+</div>
+
+<h2>Full Detail Packages</h2>
+<div class="grid">
+<div class="card"><h3>Silver Package</h3><div class="price">$125+</div></div>
+<div class="card"><h3>Gold Package</h3><div class="price">$200+</div></div>
+<div class="card"><h3>Platinum Package</h3><div class="price">$300+</div></div>
+</div>
+</section>
+
+<section id="custom">
+<h2>Build Your Own Detail</h2>
+
+<h3>Exterior Options</h3>
+<div class="checklist">
+<label><input type="checkbox"> Hand Wash</label>
+<label><input type="checkbox"> Wheels & Tires</label>
+<label><input type="checkbox"> Tire Shine</label>
+<label><input type="checkbox"> Spray Wax</label>
+<label><input type="checkbox"> Paint Protection</label>
+<label><input type="checkbox"> Clay Bar</label>
+<label><input type="checkbox"> Bug Removal</label>
+<label><input type="checkbox"> Engine Bay Cleaning</label>
+</div>
+
+<h3>Interior Options</h3>
+<div class="checklist">
+<label><input type="checkbox"> Vacuum</label>
+<label><input type="checkbox"> Dash Cleaning</label>
+<label><input type="checkbox"> Door Panels</label>
+<label><input type="checkbox"> Window Cleaning</label>
+<label><input type="checkbox"> Seat Shampoo</label>
+<label><input type="checkbox"> Carpet Shampoo</label>
+<label><input type="checkbox"> Pet Hair Removal</label>
+<label><input type="checkbox"> Leather Conditioning</label>
+<label><input type="checkbox"> Odor Removal</label>
+</div>
+
+<h3>Add-Ons</h3>
+<div class="checklist">
+<label><input type="checkbox"> Headlight Restoration</label>
+<label><input type="checkbox"> Trim Restoration</label>
+<label><input type="checkbox"> Deep Stain Removal</label>
+<label><input type="checkbox"> Salt Removal</label>
+</div>
+</section>
+
+<section id="schedule">
+<h2>Schedule Appointment</h2>
+<div class="calendar">
+<h3>Select a Date</h3>
+<div id="calendar"></div>
+<p><strong>Selected Date:</strong> <span id="selected">None</span></p>
+</div>
+
+<br>
+
+<form>
+<input placeholder="Full Name">
+<input placeholder="Phone Number">
+<input placeholder="Email">
+<input placeholder="Service Address">
+
+<select>
+<option>Sedan</option>
+<option>SUV</option>
+<option>Truck</option>
+<option>Van</option>
+<option>Large SUV</option>
+</select>
+
+<input type="time">
+<textarea rows="5" placeholder="Tell us what services you'd like"></textarea>
+<button type="button">Request Appointment</button>
+</form>
+</section>
+
+<section id="contact">
+<h2>Contact Us</h2>
+<p>Phone: (302) 518-9213</p>
+<p>Email: Ben.Grieder@gmail.com</p>
+<p>Mobile Service Available</p>
+</section>
+
+<footer>
+© 2026 Prestine Detail
+</footer>
+
+<script>
+const cal=document.getElementById("calendar");
+const selected=document.getElementById("selected");
+for(let i=1;i<=31;i++){
+ let d=document.createElement("div");
+ d.className="day";
+ d.innerText=i;
+ d.onclick=()=>selected.innerText=i;
+ cal.appendChild(d);
+}
+</script>
+
+</body>
+</html>
